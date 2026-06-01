@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, FolderGit2, Layers3, Filter } from 'lucide-react';
+import { ArrowUpRight, Layers3, Filter } from 'lucide-react';
 
 type ProjectCategory =
   | 'Websites'
@@ -20,7 +19,6 @@ interface ProjectItem {
   challengesSolved: string;
   stack: string[];
   demoLink: string;
-  githubLink: string;
 }
 
 const categories: Array<'All' | ProjectCategory> = [
@@ -41,7 +39,6 @@ const projects: ProjectItem[] = [
     challengesSolved: 'Front-end demo showing product flow and simple UI state management.',
     stack: ['HTML', 'CSS', 'JavaScript'],
     demoLink: 'https://quayum-ahnaf.github.io/CawfeeShop/',
-    githubLink: 'https://quayum-ahnaf.github.io/CawfeeShop/',
   },
   {
     title: 'ExamFlow',
@@ -51,7 +48,6 @@ const projects: ProjectItem[] = [
     challengesSolved: 'Demonstrates stateful UI and navigation between question steps.',
     stack: ['HTML', 'CSS', 'JavaScript'],
     demoLink: 'https://quayum-ahnaf.github.io/Exam_Flow/',
-    githubLink: 'https://quayum-ahnaf.github.io/Exam_Flow/',
   },
   {
     title: 'AirScriber',
@@ -61,7 +57,6 @@ const projects: ProjectItem[] = [
     challengesSolved: 'Client-side demo of audio handling and UI playback synchronization.',
     stack: ['HTML', 'CSS', 'JavaScript'],
     demoLink: 'https://quayum-ahnaf.github.io/Airscribe/',
-    githubLink: 'https://quayum-ahnaf.github.io/Airscribe/',
   },
 ];
 
@@ -183,21 +178,16 @@ export default function ProjectsPage() {
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <Link
+                  <div className="flex justify-center">
+                    <a
                       href={project.demoLink}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary text-white text-xs font-semibold"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-accent-primary to-accent-secondary text-white text-xs font-semibold"
                     >
                       <span>Live Demo</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
-                    <Link
-                      href={project.githubLink}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-border-color text-text-secondary hover:text-text-primary text-xs font-semibold transition-colors"
-                    >
-                      <FolderGit2 className="w-3.5 h-3.5" />
-                      <span>GitHub</span>
-                    </Link>
+                    </a>
                   </div>
                 </div>
               </div>

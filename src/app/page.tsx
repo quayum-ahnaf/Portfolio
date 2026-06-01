@@ -1,37 +1,18 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Magnetic from '@/components/Magnetic';
 import {
   ArrowUpRight,
-  Code2,
   ChevronRight,
-  ExternalLink,
   Sparkles,
-  Quote,
-  BookOpenText,
   MessageSquare,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
-const roles = [
-  'Web Development',
-  'Mobile Apps',
-  'Full Stack Solutions',
-];
-
 export default function Home() {
-  const [roleIndex, setRoleIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
-
   const triggerHireConfetti = () => {
     confetti({
       particleCount: 100,
@@ -70,28 +51,19 @@ export default function Home() {
             </span>
           </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="h-10 flex items-center font-mono text-lg sm:text-xl md:text-2xl text-text-secondary"
-          >
-            <span className="mr-2.5">Expertise in</span>
-            <div className="overflow-hidden relative h-full flex-1">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={roleIndex}
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -20, opacity: 0 }}
-                  transition={{ duration: 0.4, ease: 'easeOut' }}
-                  className="absolute left-0 text-accent-primary font-bold tracking-wide"
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <span className="text-sm sm:text-base uppercase tracking-[0.28em] text-text-secondary font-mono">Expertise</span>
+            <div className="flex flex-wrap gap-2">
+              {['Web Development', 'Mobile Apps', 'Full Stack Solutions'].map((item) => (
+                <span
+                  key={item}
+                  className="px-3 py-1.5 rounded-full border border-accent-primary/25 bg-accent-primary/10 text-accent-primary text-xs sm:text-sm font-semibold tracking-wide"
                 >
-                  {roles[roleIndex]}
-                </motion.span>
-              </AnimatePresence>
+                  {item}
+                </span>
+              ))}
             </div>
-          </motion.div>
+          </div>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -156,36 +128,17 @@ export default function Home() {
             <div className="absolute inset-[-25px] border border-dashed border-accent-secondary/15 rounded-full animate-[spin_40s_linear_infinite_reverse] pointer-events-none" />
 
             {/* Core Box (Face Scan Effect) */}
-            <div className="w-full h-full glass-panel border border-glass-border rounded-3xl p-6 flex flex-col justify-between overflow-hidden shadow-2xl relative">
-              {/* Animated scanning line */}
-              <div className="absolute left-0 top-0 w-full h-[2px] bg-gradient-to-r from-transparent via-accent-primary to-transparent animate-[bounce_5s_infinite_alternate]" />
-              
-              {/* Top Bar widgets */}
-              <div className="flex justify-between items-center text-[10px] font-mono text-zinc-500">
-                <span className="text-accent-primary">SYS.AVATAR_RENDER</span>
-                <span>SECURED // 256B</span>
-              </div>
+            <div className="w-full h-full glass-panel border border-glass-border rounded-3xl p-6 flex flex-col items-center justify-center overflow-hidden shadow-2xl relative text-center">
+              <div className="absolute inset-0 bg-gradient-to-b from-accent-primary/10 via-transparent to-accent-secondary/10 opacity-60" />
 
-              {/* Graphic Placeholder representation */}
-              <div className="my-auto flex flex-col items-center justify-center space-y-4">
-                  <div className="relative w-36 h-36 rounded-full border border-border-color bg-bg-secondary/60 flex items-center justify-center overflow-hidden">
-                    <img src="/ahnaf.jpg" alt="Md Ahnaf Quayum" className="w-full h-full object-cover rounded-full" />
-                  </div>
+              <div className="relative flex flex-col items-center justify-center gap-5">
+                <div className="relative w-40 h-40 rounded-full border border-border-color/60 bg-bg-secondary/50 flex items-center justify-center overflow-hidden shadow-[0_0_40px_rgba(59,130,246,0.15)]">
+                  <img src="/ahnaf.jpg" alt="Md Ahnaf Quayum" className="w-full h-full object-cover rounded-full" />
+                </div>
 
-                <div className="text-center">
+                <div className="space-y-1">
                   <h3 className="font-bold text-lg text-white">Md Ahnaf Quayum</h3>
-                  <p className="text-xs text-text-secondary font-mono">SENIOR PRODUCT ARCHITECT</p>
-                </div>
-              </div>
-
-              {/* Bottom widget stats */}
-              <div className="flex justify-between items-center text-[9px] font-mono text-zinc-500 border-t border-border-color/60 pt-4">
-                <div className="flex flex-col">
-                  <span>STACK: FULL_STACK</span>
-                  <span>ENGINE: NEXT.JS // FLUTTER</span>
-                </div>
-                <div className="text-right">
-                  <span className="text-glow text-accent-primary">ACTIVE RUNTIME</span>
+                  <p className="text-xs text-text-secondary font-mono tracking-[0.24em] uppercase">Senior Product Architect</p>
                 </div>
               </div>
             </div>

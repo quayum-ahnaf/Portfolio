@@ -6,7 +6,6 @@ import {
   Code,
   Server,
   Smartphone,
-  Database as DbIcon,
   Terminal,
   CheckCircle2,
 } from 'lucide-react';
@@ -64,17 +63,6 @@ export default function Skills() {
       ],
     },
     {
-      title: 'Databases & Modeling',
-      icon: <DbIcon className="w-5 h-5" />,
-      desc: 'Formulating structured schemas, optimized query execution paths, and real-time syncing triggers.',
-      skills: [
-        { name: 'Firebase', level: 90, experience: '3 Years / Serverless platform structures', tags: ['Cloud Functions', 'Firestore', 'Security Rules'] },
-        { name: 'MySQL', level: 86, experience: '3 Years / Relational schema matrices', tags: ['Stored Procedures', 'Indexing paths', 'Join triggers'] },
-        { name: 'Database Design', level: 88, experience: '3 Years / Database normalization rules', tags: ['ER diagrams', '1NF/2NF/3NF schemas', 'Constraints'] },
-        { name: 'XAMPP', level: 90, experience: '3 Years / Local server environments', tags: ['Apache control', 'phpMyAdmin tools', 'Local testing'] },
-      ],
-    },
-    {
       title: 'Tools & Ecosystems',
       icon: <Terminal className="w-5 h-5" />,
       desc: 'Automating developer workflows, maintaining version control, and orchestrating cloud deployments.',
@@ -105,7 +93,7 @@ export default function Skills() {
           </span>
         </h1>
         <p className="text-text-secondary text-lg font-light leading-relaxed">
-          I maintain deep proficiency in reactive web architectures, secure database modeling, and fast cross-platform mobile compilation pipelines.
+          I maintain deep proficiency in reactive web architectures, clean backend integrations, and fast cross-platform mobile compilation pipelines.
         </p>
       </div>
 

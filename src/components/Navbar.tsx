@@ -28,7 +28,6 @@ export default function Navbar() {
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Skills', path: '/skills' },
-    { name: 'Journey', path: '/journey' },
     { name: 'Projects', path: '/projects' },
     { name: 'Services', path: '/services' },
     { name: 'Contact', path: '/contact' },
@@ -75,7 +74,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center space-x-1">
+        <nav className="hidden md:flex items-center gap-3 lg:gap-5">
           {navLinks.map((link) => {
             const isActive = pathname === link.path;
             return (
